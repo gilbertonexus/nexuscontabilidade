@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nexus Contabilidade Tech — Contabilidade Inteligente e Digital para Empresas Modernas</title>
+  <meta name="description" content="Contabilidade inteligente e digital para empresas modernas. Abertura de CNPJ, fiscal, folha, consultoria e calculadoras tributárias."/>
+  <style>
+    :root{
+      --nx-primary:#0A63FF;
+      --nx-primary-600:#0a50cc;
+      --nx-bg:#ffffff;
+      --nx-text:#0f172a;
+      --nx-muted:#334155;
+      --nx-surface:#f8fafc;
+      --nx-border:#e2e8f0;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,'Noto Sans','Liberation Sans',sans-serif;color:var(--nx-text);background:var(--nx-bg);}
+    a{color:var(--nx-primary);text-decoration:none}
+    a:hover{text-decoration:underline}
+    /* Header */
+    .header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--nx-border)}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px;padding:12px 0}
+    .brand img{height:40px;width:auto;border-radius:8px}
+    .brand-name{font-weight:800;letter-spacing:.3px}
+    nav ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;flex-wrap:wrap}
+    nav a{display:inline-block;padding:10px 6px;color:var(--nx-muted);font-weight:600}
+    nav a:hover{color:var(--nx-primary)}
+    .btn{display:inline-block;padding:12px 16px;border-radius:12px;font-weight:700;border:1px solid var(--nx-border);background:#fff}
+    .btn-primary{background:var(--nx-primary);border-color:var(--nx-primary);color:#fff}
+    .btn-primary:hover{background:var(--nx-primary-600)}
+    /* Hero */
+    .hero{padding:72px 0;background:linear-gradient(180deg,#fff 0%, #eef5ff 100%)}
+    .hero h1{font-size: clamp(28px, 4vw, 44px);line-height:1.1;margin:0 0 12px}
+    .hero p{font-size: clamp(16px, 2.2vw, 18px);color:var(--nx-muted);max-width:720px}
+    .hero-cta{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+    /* Sections */
+    section{padding:72px 0;border-top:1px solid var(--nx-border)}
+    section h2{font-size: clamp(22px, 3.2vw, 32px);margin:0 0 10px}
+    section p.lead{color:var(--nx-muted);max-width:800px}
+    /* Cards grid */
+    .grid{display:grid;gap:16px;grid-template-columns:repeat(1,minmax(0,1fr))}
+    @media (min-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (min-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    .card{border:1px solid var(--nx-border);border-radius:16px;background:#fff;padding:18px}
+    .card h3{margin:0 0 8px;font-size:18px}
+    .card p{margin:0;color:var(--nx-muted)}
+    .badge{display:inline-block;background:#e6f0ff;color:var(--nx-primary);padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px;border:1px solid #d6e6ff}
+    .list{display:grid;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+    .list li{display:flex;gap:10px;align-items:flex-start}
+    .list li span{width:8px;height:8px;border-radius:999px;background:var(--nx-primary);margin-top:8px}
+    /* Calculators */
+    .calc-grid{display:grid;gap:16px;grid-template-columns:repeat(1,minmax(0,1fr))}
+    @media (min-width:900px){.calc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .calc{border:1px solid var(--nx-border);border-radius:16px;padding:18px;background:#fff}
+    .calc label{display:block;font-weight:700;margin:10px 0 6px}
+    .calc input,.calc select{width:100%;padding:12px;border:1px solid var(--nx-border);border-radius:12px}
+    .calc .result{margin-top:12px;padding:12px;border-radius:12px;background:var(--nx-surface);border:1px solid var(--nx-border);font-weight:700}
+    /* Contact */
+    .contact{display:grid;gap:20px;grid-template-columns:1fr}
+    @media (min-width:900px){.contact{grid-template-columns:1.2fr .8fr}}
+    textarea{width:100%;min-height:120px;padding:12px;border:1px solid var(--nx-border);border-radius:12px;resize:vertical}
+    /* Footer */
+    footer{padding:36px 0;border-top:1px solid var(--nx-border);background:#fbfdff;color:#0b1930}
+    .muted{color:var(--nx-muted)}
+    .pill{display:inline-flex;gap:8px;align-items:center;background:#f1f5ff;border:1px solid #dfe8ff;color:#0b3a96;padding:8px 12px;border-radius:999px;font-weight:700;font-size:13px}
+    .mt-2{margin-top:8px}.mt-3{margin-top:12px}.mt-4{margin-top:16px}.mt-6{margin-top:24px}
+    .right{display:flex;align-items:center;justify-content:flex-end}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container row">
+      <div class="brand">
+        <img src="logo.jpeg" alt="Logo Nexus Contabilidade Tech" />
+        <div class="brand-name">Nexus Contabilidade Tech</div>
+      </div>
+      <nav aria-label="Navegação principal">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#quem-somos">Quem Somos</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#calculadoras">Calculadoras</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <div class="right">
+        <a class="btn btn-primary" href="https://wa.me/5583988131677" target="_blank" rel="noopener">Fale no WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="hero">
+    <div class="container">
+      <span class="badge">Contabilidade Inteligente e Digital</span>
+      <h1>Nexus Contabilidade Tech — Contabilidade Inteligente e Digital para Empresas Modernas</h1>
+      <p>Somos uma contabilidade 100% digital focada em simplificar a vida de empresas modernas.
+         Ajudamos você a pagar menos impostos com segurança, automatizar rotinas e ganhar previsibilidade financeira.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#contato">Quero falar com um especialista</a>
+        <a class="btn" href="#servicos">Ver serviços</a>
+      </div>
+      <p class="mt-3"><strong>Contato:</strong> (83) 98813-1677 · Instagram: <a href="https://instagram.com/nexuscontabilidadetech" target="_blank" rel="noopener">@nexuscontabilidadetech</a></p>
+    </div>
+  </main>
+
+  <section id="quem-somos">
+    <div class="container">
+      <h2>Quem Somos</h2>
+      <p class="lead">Somos especialistas em contabilidade consultiva para negócios de tecnologia, profissionais liberais e PMEs.
+         Unimos <strong>tecnologia</strong> + <strong>conhecimento tributário</strong> para entregar agilidade, conformidade e economia fiscal.</p>
+      <div class="grid mt-3">
+        <div class="card">
+          <h3>Propósito</h3>
+          <p>Transformar a contabilidade em um motor de crescimento para o seu negócio.</p>
+        </div>
+        <div class="card">
+          <h3>Valores</h3>
+          <ul class="list">
+            <li><span></span><div>Transparência e ética</div></li>
+            <li><span></span><div>Foco em resultados</div></li>
+            <li><span></span><div>Parceria de longo prazo</div></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Time</h3>
+          <p>Equipe multidisciplinar com experiência em fiscal, DP, societário e consultoria estratégica.</p>
+        </div>
+        <div class="card">
+          <h3>Diferenciais</h3>
+          <ul class="list">
+            <li><span></span><div>Atendimento por WhatsApp com SLA</div></li>
+            <li><span></span><div>Dashboards e relatórios claros</div></li>
+            <li><span></span><div>Planejamento tributário contínuo</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="container">
+      <h2>Serviços</h2>
+      <p class="lead">Soluções completas para o ciclo de vida da sua empresa.</p>
+      <div class="grid mt-3">
+        <div class="card">
+          <h3>Abertura e Regularização</h3>
+          <p>Planejamento societário, escolha do regime e abertura de CNPJ.</p>
+        </div>
+        <div class="card">
+          <h3>Contabilidade Fiscal</h3>
+          <p>Escrituração, apurações e obrigações acessórias no prazo.</p>
+        </div>
+        <div class="card">
+          <h3>Folha e DP</h3>
+          <p>Gestão de folha, eSocial, admissões e rescisões.</p>
+        </div>
+        <div class="card">
+          <h3>Consultoria Tributária</h3>
+          <p>Planejamento, revisão de enquadramento e recuperação de créditos.</p>
+        </div>
+        <div class="card">
+          <h3>Para Profissionais de TI</h3>
+          <p>Estratégias de redução lícita de tributos (Fator R, anexos SN, Lucro Presumido).</p>
+        </div>
+        <div class="card">
+          <h3>SPED & Auditoria</h3>
+          <p>Auditorias automatizadas, cruzamentos e relatórios executivos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculadoras">
+    <div class="container">
+      <h2>Calculadoras</h2>
+      <p class="lead">Ferramentas rápidas para apoiar decisões. (Demonstração local, sem envio de dados.)</p>
+      <div class="calc-grid mt-3">
+        <div class="calc" id="calc-ti">
+          <h3>Comparador Simples Nacional × Lucro Presumido (TI)</h3>
+          <label for="faturamento">Faturamento mensal (R$)</label>
+          <input id="faturamento" type="number" min="0" value="15000" />
+          <label for="folha">Folha/Pro-labore (R$)</label>
+          <input id="folha" type="number" min="0" value="6000" />
+          <label for="aluguel">Despesas/ISS/Outros (R$)</label>
+          <input id="aluguel" type="number" min="0" value="1000" />
+          <button class="btn btn-primary mt-3" onclick="simular()">Simular</button>
+          <div class="result mt-3" id="resultado">Preencha e clique em simular.</div>
+        </div>
+        <div class="calc">
+          <h3>Ponto de Equilíbrio (PE)</h3>
+          <label for="cf">Custos Fixos (R$)</label>
+          <input id="cf" type="number" min="0" value="5000" />
+          <label for="pv">Preço de Venda (R$)</label>
+          <input id="pv" type="number" min="0" value="200" />
+          <label for="cv">Custo Variável por unidade (R$)</label>
+          <input id="cv" type="number" min="0" value="80" />
+          <button class="btn mt-3" onclick="calcPE()">Calcular</button>
+          <div class="result mt-3" id="resPE">Informe os dados e calcule.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="container">
+      <h2>Contato</h2>
+      <p class="lead">Fale agora com nosso time pelo WhatsApp ou envie uma mensagem.</p>
+      <div class="contact mt-3">
+        <form onsubmit="enviarMensagem(event)" class="card" aria-label="Formulário de contato">
+          <label for="nome">Nome</label>
+          <input id="nome" required placeholder="Seu nome"/>
+          <label for="email">E-mail</label>
+          <input id="email" type="email" required placeholder="voce@email.com"/>
+          <label for="msg">Mensagem</label>
+          <textarea id="msg" required placeholder="Como podemos ajudar?"></textarea>
+          <div class="row" style="display:flex;align-items:center;justify-content:space-between">
+            <span class="muted">Ou fale direto: <a href="https://wa.me/5583988131677" target="_blank" rel="noopener">(83) 98813-1677</a></span>
+            <button class="btn btn-primary" type="submit">Enviar</button>
+          </div>
+        </form>
+        <div class="card">
+          <h3>Informações</h3>
+          <ul class="list">
+            <li><span></span><div><strong>WhatsApp:</strong> (83) 98813-1677</div></li>
+            <li><span></span><div><strong>E-mail:</strong> leniltoncontabilista@gmail.com</div></li>
+            <li><span></span><div><strong>Instagram:</strong> @nexuscontabilidadetech</div></li>
+          </ul>
+          <p class="mt-3 muted">Atendimento de segunda a sexta, 9h às 18h.</p>
+          <a class="btn pill mt-3" href="https://wa.me/5583988131677" target="_blank" rel="noopener">💬 Chamar no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container row">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src="logo.jpeg" alt="Logo Nexus" style="height:26px;width:auto;border-radius:6px"/>
+        <span>© <span id="ano"></span> Nexus Contabilidade Tech — Todos os direitos reservados.</span>
+      </div>
+      <div class="muted">Criado por Gilberto Magalhães</div>
+    </div>
+  </footer>
+
+  <script>
+    // Ano no rodapé
+    document.getElementById('ano').textContent = new Date().getFullYear();
+
+    // "Envio" do formulário (simulação local)
+    function enviarMensagem(e){
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('msg').value.trim();
+      const texto = encodeURIComponent(`[Nexus Site] Nome: ${nome} | E-mail: ${email} | Mensagem: ${msg}`);
+      window.open('https://wa.me/5583988131677?text=' + texto, '_blank');
+      alert('Obrigado! Vamos falar com você pelo WhatsApp.');
+    }
+
+    // Calculadora TI simples (aproximação educativa)
+    function simular(){
+      const fat = +document.getElementById('faturamento').value || 0;
+      const folha = +document.getElementById('folha').value || 0;
+      const outros = +document.getElementById('aluguel').value || 0;
+
+      const fatorR = folha / (fat || 1);
+      const simplesAliqAprox = fatorR >= 0.28 ? 0.06 : 0.15; // anexo III vs V (aprox)
+      const simples = fat * simplesAliqAprox;
+
+      // Lucro Presumido (aprox serviços): base 32% para IRPJ/CSLL + ISS 5%
+      const basePres = fat * 0.32;
+      const irpj_csll = basePres * 0.135;
+      const pis_cofins = fat * 0.0365;
+      const iss = fat * 0.05;
+      const lucroPresumido = irpj_csll + pis_cofins + iss;
+
+      const melhor = simples < lucroPresumido ? 'Simples Nacional (aprox.)' : 'Lucro Presumido (aprox.)';
+      const economia = Math.abs(lucroPresumido - simples);
+
+      const html = `
+        <div><strong>Fator R:</strong> ${(fatorR*100).toFixed(1)}%</div>
+        <div><strong>Simples (aprox):</strong> R$ ${simples.toFixed(2)}</div>
+        <div><strong>Lucro Presumido (aprox):</strong> R$ ${lucroPresumido.toFixed(2)}</div>
+        <div class="mt-2"><strong>Mais vantajoso:</strong> ${melhor}</div>
+        <div><strong>Diferença estimada:</strong> R$ ${economia.toFixed(2)}/mês</div>
+        <p class="mt-3" style="color:#475569;font-size:14px">*Cálculo ilustrativo. Avaliação completa considera CNAE, retenções, benefícios municipais/estaduais e faixas do Anexo.</p>
+      `;
+      document.getElementById('resultado').innerHTML = html;
+    }
+
+    // Ponto de equilíbrio
+    function calcPE(){
+      const cf = +document.getElementById('cf').value || 0;
+      const pv = +document.getElementById('pv').value || 0;
+      const cv = +document.getElementById('cv').value || 0;
+      if(pv <= cv){ document.getElementById('resPE').textContent = 'Preço deve ser maior que o custo variável.'; return; }
+      const mcu = pv - cv;
+      const pe_qtd = cf / mcu;
+      document.getElementById('resPE').innerHTML = `<strong>PE (Unidades):</strong> ${pe_qtd.toFixed(2)} · <strong>MCU:</strong> R$ ${mcu.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>
